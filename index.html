@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Commando AI Interface</title>
+
+  <!-- single unified stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- fonts & icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="hud-overlay"></div>
+
+  <div class="system-status">
+    <div class="status-item">
+      <div class="status-label">SECURITY</div>
+      <div class="status-value">ACTIVE</div>
+    </div>
+    <div class="status-item">
+      <div class="status-label">POWER</div>
+      <div class="status-value">100%</div>
+    </div>
+  </div>
+
+  <div class="chat-container">
+    <div class="jarvis-header">
+      <div class="logo-container">
+        <div class="jarvis-logo">
+          <div class="circle-pulse" aria-hidden="true"></div>
+          <span>C.O.M.M.A.N.D.O</span>
+        </div>
+      </div>
+      <div id="time-display" class="system-time" aria-live="polite"></div>
+    </div>
+
+    <div class="visualization-container">
+      <div class="wave-visualizer"></div>
+      <div class="circular-ui" aria-hidden="true">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+      </div>
+    </div>
+
+    <div id="chat-box" class="chat-box" role="log" aria-live="polite">
+      <div class="chat-overlay" aria-hidden="true"></div>
+    </div>
+
+    <div class="input-container" id="input-container">
+      <div class="input-wrapper">
+        <i class="fas fa-terminal" aria-hidden="true"></i>
+        <input type="text" id="user-input" placeholder="How may I assist you, sir?" autocomplete="off" />
+      </div>
+
+      <!-- No inline onclicks anymore; JS will wire these buttons -->
+      <button type="button" id="voice-btn" class="voice-btn" title="Toggle voice">
+        <i class="fas fa-microphone" aria-hidden="true"></i>
+        <div class="voice-ring" aria-hidden="true"></div>
+      </button>
+
+      <button type="button" id="send-btn" class="send-btn" title="Send text">
+        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Fallback / enable voice prompt (hidden by default) -->
+    <div id="voice-permission-prompt" class="voice-permission hidden">
+      <button id="enable-voice" class="big-btn">Enable Voice</button>
+      <span class="hint">If the microphone didn't start automatically, click Enable Voice and allow microphone access.</span>
+    </div>
+  </div>
+
+  <div class="corner-accents">
+    <div class="corner top-left"></div>
+    <div class="corner top-right"></div>
+    <div class="corner bottom-left"></div>
+    <div class="corner bottom-right"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
